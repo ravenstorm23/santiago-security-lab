@@ -14,7 +14,7 @@ This repository will host Santiago Taborda Valencia's professional cybersecurity
 
 ## Development status
 
-**Initial setup.** The site has not been implemented yet. Profile details, experience, certifications, and project results will only be published when confirmed and approved for public use.
+**Documentation foundation.** The repository contains the initial setup and architecture/content-model documents. The Astro application and website have not been implemented. The documents include candidate records for model review; no certificate files or profile records are published on a website. Site content will require verification and owner approval.
 
 ## Planned capabilities
 
@@ -22,6 +22,11 @@ This repository will host Santiago Taborda Valencia's professional cybersecurity
 - Markdown-based technical blog
 - Verified projects and training records
 - Build-time CVE data collection from public sources
+
+## Architecture
+
+- [Professional content architecture](docs/architecture/architecture.md)
+- [Professional content model and supplied profile records](docs/architecture/content-model.md)
 
 ## License
 
