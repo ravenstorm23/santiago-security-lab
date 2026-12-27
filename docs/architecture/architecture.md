@@ -1,6 +1,6 @@
 # Arquitectura del contenido profesional
 
-Estado: base de portafolio, blog y dashboard estático CVE implementados en Fase 5; Fase 6 agrega auditoría de dependencias y Fase 7 prepara la publicación desde la rama `develop`.
+Estado: base de portafolio, blog y dashboard estático CVE implementados en Fase 5; Fase 6 auditada y Fase 7 publicada desde la rama `develop` en GitHub Pages.
 
 ## Propósito
 
@@ -132,7 +132,7 @@ Las referencias externas, publicaciones técnicas y proyectos encontrados en fue
 - Las páginas CVE siguen siendo una colección de datos distinta del perfil profesional y conservan sus fuentes y fecha de actualización.
 - Las colecciones y módulos de datos empiezan vacíos. Las consultas públicas usan filtros centralizados que solo devuelven registros validados en `published`; el historial debe demostrar secuencialmente verificación, aprobación y revisión de publicación.
 - La secuencia editorial es una validación de integridad del repositorio y del build, no un mecanismo de autenticación para colaboradores con permisos sobre el código fuente.
-- GitHub Actions valida, audita dependencias, construye y verifica las nueve rutas principales, sitemap y robots. El workflow de actualización CVE tiene permiso `contents: write` solo en su job de actualización y activa un build de Pages validado cuando cambia el dataset. El workflow de Pages despliega el artefacto estático desde `develop` con `pages: write` e `id-token: write` únicamente en el job de despliegue.
+- GitHub Actions valida, audita dependencias, construye y verifica las nueve rutas principales, sitemap y robots. El workflow de actualización CVE tiene permiso `contents: write` solo en su job de actualización y activa un build de Pages validado cuando cambia el dataset; sus disparadores programados y manuales solo estarán activos cuando el archivo también exista en la rama por defecto. El workflow de Pages despliega el artefacto estático desde `develop` con `pages: write` e `id-token: write` únicamente en el job de despliegue.
 - El índice pequeño del panel usa el color de acento `#78e0aa` sobre `#111a18`; su contraste WCAG calculado es superior a 4.5:1. Es un texto estático no interactivo, por lo que no define estados hover o focus propios.
 
 ## Criterio de aceptación de esta actualización

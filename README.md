@@ -14,7 +14,7 @@ This repository contains Santiago Taborda Valencia's professional cybersecurity 
 
 ## Development status
 
-**Phase 5 complete; Phase 6 security review and Phase 7 publication in progress.** Astro provides static routes for the portfolio, technical blog, and CVE Intelligence. The vulnerability dataset is generated from NVD API 2.0, CISA KEV, and FIRST EPSS, schema-validated before it replaces the last valid file, and rendered statically. It selects up to 500 newest NVD publications from a 30-day window plus KEV entries newly added in that window. The dashboard supports local filters and CVE detail pages. Blog content remains editorial and only `published` entries appear. Professional data, blog entries, research notes, and projects remain empty. The GitHub Pages workflow targets `develop`; the public deployment is pending the first push and successful GitHub Actions run.
+**Phase 5 complete; Phase 6 security review complete; Phase 7 deployed.** Astro provides static routes for the portfolio, technical blog, and CVE Intelligence. The vulnerability dataset is generated from NVD API 2.0, CISA KEV, and FIRST EPSS, schema-validated before it replaces the last valid file, and rendered statically. It selects up to 500 newest NVD publications from a 30-day window plus KEV entries newly added in that window. The dashboard supports local filters and CVE detail pages. Blog content remains editorial and only `published` entries appear. Professional data, blog entries, research notes, and projects remain empty. GitHub Pages serves the site from `develop`: <https://ravenstorm23.github.io/santiago-security-lab/>.
 
 ## Current capabilities
 
@@ -49,7 +49,7 @@ npm run verify:static
 npm run preview
 ```
 
-The static output targets `https://ravenstorm23.github.io/santiago-security-lab/` using the `/santiago-security-lab` base path. GitHub Actions validates changes on `main` and `develop`; the Pages workflow builds and deploys `develop`.
+The static output targets `https://ravenstorm23.github.io/santiago-security-lab/` using the `/santiago-security-lab` base path. GitHub Actions validates changes on `main` and `develop`; the Pages workflow builds and deploys `develop`. The CVE refresh workflow is present on `develop`; its schedule and manual trigger become available after that workflow is present on the default branch.
 
 Project, article, research, and professional data collections are empty at this stage. The public routes are present, but do not imply that any candidate data has been approved. Blog search and category filters run locally in the browser and use only published articles generated into the static page. CVE intelligence is separate from editorial content; automated source updates never create blog articles. CVSS, CISA KEV and EPSS remain distinct fields with source dates. Public queries return only schema-validated records at `published`; certifications, courses, and badges remain separate data entities. Editorial history and build checks validate the required review sequence. This records workflow integrity in Git and at build time; it does not authenticate contributors with source access.
 
