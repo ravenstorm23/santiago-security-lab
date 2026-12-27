@@ -1,0 +1,47 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedArticles } from "../../utils/editorial";
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const categoryNames: Record<string, string> = {
+  "cve-vulnerability-intelligence": "CVE e inteligencia de vulnerabilidades",
+  "threat-intelligence": "Threat Intelligence",
+  "cloud-security": "Cloud Security",
+  "endpoint-security": "Endpoint Security",
+  "security-operations": "Security Operations",
+  devsecops: "DevSecOps",
+  "malware-analysis": "Malware Analysis",
+  "security-research": "Security Research",
+};
+const formatDate = (value: Date) => value.toLocaleDateString("es-CO", { dateStyle: "long", timeZone: "UTC" });
+const references = article.data.references;
+---
+
+<BaseLayout title={article.data.title} description={article.data.description} kind="article" publishedAt={article.data.pubDate}>
+  <main id="contenido" class="content-section">
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">{categoryNames[article.data.category] ?? article.data.category}</p>
+        <h1>{article.data.title}</h1>
+        <p class="page-description">{article.data.description}</p>
+        <div class="article-meta">
+          <span>Publicado <time datetime={article.data.pubDate.toISOString()}>{formatDate(article.data.pubDate)}</time></span>
+          {article.data.updatedDate && <span>Actualizado <time datetime={article.data.updatedDate.toISOString()}>{formatDate(article.data.updatedDate)}</time></span>}
+        </div>
+      </header>
+      <div class="article-body"><Content /></div>
+      {article.data.tags.length > 0 && <div class="tag-list" aria-label="Etiquetas del artículo">{article.data.tags.map((tag) => <span>{tag}</span>)}</div>}
+      {references.length > 0 && <section class="article-references" aria-labelledby="references-title">
+        <h2 id="references-title">Referencias</h2>
+        <ol>{references.map((reference) => <li><a href={reference.url} rel="noopener noreferrer">{reference.title}</a>{reference.kind === "claim_support" && <span> — fuente de respaldo</span>}</li>)}</ol>
+      </section>}
+    </article>
+  </main>
+</BaseLayout>

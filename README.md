@@ -2,9 +2,9 @@
 
 > Personal cybersecurity portfolio, security research, technical projects and CVE intelligence platform.
 
-This repository will host Santiago Taborda Valencia's professional cybersecurity portfolio and, over time, verified technical projects, research articles, and vulnerability intelligence.
+This repository contains Santiago Taborda Valencia's professional cybersecurity portfolio foundation, technical publication framework, and public vulnerability intelligence dashboard.
 
-## Planned technology
+## Technology
 
 - Astro for static site generation
 - TypeScript for application and build-time scripts
@@ -14,19 +14,44 @@ This repository will host Santiago Taborda Valencia's professional cybersecurity
 
 ## Development status
 
-**Documentation foundation.** The repository contains the initial setup and architecture/content-model documents. The Astro application and website have not been implemented. The documents include candidate records for model review; no certificate files or profile records are published on a website. Site content will require verification and owner approval.
+**Phase 5 complete; Phase 6 security review and Phase 7 publication in progress.** Astro provides static routes for the portfolio, technical blog, and CVE Intelligence. The vulnerability dataset is generated from NVD API 2.0, CISA KEV, and FIRST EPSS, schema-validated before it replaces the last valid file, and rendered statically. It selects up to 500 newest NVD publications from a 30-day window plus KEV entries newly added in that window. The dashboard supports local filters and CVE detail pages. Blog content remains editorial and only `published` entries appear. Professional data, blog entries, research notes, and projects remain empty. The GitHub Pages workflow targets `develop`; the public deployment is pending the first push and successful GitHub Actions run.
 
-## Planned capabilities
+## Current capabilities
 
-- Professional portfolio and contact links
+- Professional portfolio routes and approved contact links
 - Markdown-based technical blog
-- Verified projects and training records
+- Structured project and credential sections awaiting owner-approved records
 - Build-time CVE data collection from public sources
 
 ## Architecture
 
 - [Professional content architecture](docs/architecture/architecture.md)
-- [Professional content model and supplied profile records](docs/architecture/content-model.md)
+- [Content model and editorial validation](docs/architecture/content-model.md)
+
+## Local development
+
+The project runtime is Node.js `24.20.0`, declared in `.nvmrc`. That release bundles npm `11.19.0`; use a version manager or the matching Node.js distribution to select it before running project commands. Astro's package metadata declares a broader compatibility floor of Node.js `22.23.4` and npm `9.6.5`; the project standardizes development and CI on the tested `24.20.0` runtime.
+
+```sh
+node --version
+npm --version
+npm ci
+npm run dev
+```
+
+## Validation and build
+
+```sh
+npm run check
+npm test
+npm run build
+npm run verify:static
+npm run preview
+```
+
+The static output targets `https://ravenstorm23.github.io/santiago-security-lab/` using the `/santiago-security-lab` base path. GitHub Actions validates changes on `main` and `develop`; the Pages workflow builds and deploys `develop`.
+
+Project, article, research, and professional data collections are empty at this stage. The public routes are present, but do not imply that any candidate data has been approved. Blog search and category filters run locally in the browser and use only published articles generated into the static page. CVE intelligence is separate from editorial content; automated source updates never create blog articles. CVSS, CISA KEV and EPSS remain distinct fields with source dates. Public queries return only schema-validated records at `published`; certifications, courses, and badges remain separate data entities. Editorial history and build checks validate the required review sequence. This records workflow integrity in Git and at build time; it does not authenticate contributors with source access.
 
 ## License
 

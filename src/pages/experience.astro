@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import EmptyState from "../components/EmptyState.astro";
+import { workExperienceSchema } from "../schemas/professional";
+import { workExperience } from "../data/experience";
+import { getPublishedRecords } from "../utils/published";
+
+const records = getPublishedRecords("src/data/experience.ts", workExperienceSchema, workExperience);
+---
+
+<BaseLayout title="Experiencia" description="Experiencia profesional publicada tras verificación y revisión editorial.">
+  <main id="contenido" class="content-section">
+    <PageIntro eyebrow="TRAYECTORIA" title="Experiencia profesional" description="Roles y responsabilidades confirmados, presentados con contexto y fechas verificables." />
+    {records.length ? <div class="record-grid">{records.map((item) => <article class="record-card"><p class="eyebrow">{item.employer}</p><h2>{item.title}</h2>{item.location && <p>{item.location}</p>}<p class="record-meta">{item.startDate}{item.endDate ? ` — ${item.endDate}` : " — Actualidad"}</p><ul>{item.responsibilities.map((responsibility) => <li>{responsibility}</li>)}</ul></article>)}</div> : <EmptyState title="Experiencia pendiente de publicación" description="No hay registros aprobados para mostrar. La información aparecerá aquí después de validar sus fuentes y completar la revisión." />}
+  </main>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  kind?: "website" | "article";
+  publishedAt?: Date;
+}
+
+const {
+  title = "Santiago Security Lab",
+  description = "Fundación técnica de un portafolio personal de ciberseguridad.",
+  kind = "website",
+  publishedAt,
+} = Astro.props;
+const pageTitle = `${title} | Santiago Security Lab`;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
+const basePath = base.replace(/\/$/u, "");
+const routePath = Astro.url.pathname.startsWith(`${basePath}/`)
+  ? Astro.url.pathname.slice(basePath.length + 1)
+  : Astro.url.pathname.replace(/^\/+|\/+$/gu, "");
+const relativePath = routePath.replace(/^\/+|\/+$/gu, "");
+const canonicalUrl = Astro.site
+  ? new URL(`${base}${relativePath}${relativePath ? "/" : ""}`, Astro.site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1110" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content={kind} />
+    <meta property="og:site_name" content="Santiago Security Lab" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="site-shell">
+      <SiteHeader />
+      <slot />
+      <footer class="site-footer">
+        <span>Santiago Security Lab</span>
+        <span>Portafolio profesional · contenido sujeto a revisión</span>
+      </footer>
+    </div>
+  </body>
+</html>
