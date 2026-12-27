@@ -3,12 +3,13 @@ const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const links = [
   { href: "", label: "Inicio" },
-  { href: "about/", label: "Perfil" },
+  { href: "about/", label: "Perfil profesional" },
   { href: "experience/", label: "Experiencia" },
-  { href: "security-arsenal/", label: "Arsenal" },
-  { href: "blog/", label: "Blog" },
-  { href: "cve-intelligence/", label: "CVE Intel" },
-  { href: "certifications/", label: "Credenciales" },
+  { href: "security-arsenal/", label: "Tecnologías" },
+  { href: "blog/", label: "Publicaciones" },
+  { href: "research/", label: "Investigación" },
+  { href: "cve-intelligence/", label: "Vulnerabilidades" },
+  { href: "certifications/", label: "Certificaciones" },
   { href: "projects/", label: "Proyectos" },
   { href: "contact/", label: "Contacto" },
 ];
@@ -20,9 +21,9 @@ const currentPath = routePath.replace(/\/$/u, "");
 ---
 
 <header class="site-header">
-  <a class="brand" href={base} aria-label="Santiago Security Lab, inicio">
+  <a class="brand" href={base} aria-label="Santiago Taborda Valencia, inicio">
     <span class="brand-mark" aria-hidden="true">S<span>/</span></span>
-    <span class="brand-name">Santiago Security Lab</span>
+    <span class="brand-name">Santiago Taborda Valencia</span>
   </a>
   <nav aria-label="Navegación principal">
     {links.map(({ href, label }) => {

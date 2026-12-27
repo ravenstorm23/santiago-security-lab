@@ -11,6 +11,7 @@ const staticRoutes = [
   "projects/",
   "contact/",
   "blog/",
+  "research/",
   "cve-intelligence/",
 ];
 

@@ -89,7 +89,7 @@ docs/
   adr/
 ```
 
-La estructura corresponde a la Fase 5. Las colecciones de blog, proyectos e investigación y los módulos profesionales permanecen sin contenido del propietario. El blog ofrece búsqueda y filtrado local sobre artículos publicados. El dashboard CVE está separado del contenido editorial, incluye filtros locales y genera una página por CVE seleccionado: hasta 500 publicaciones NVD más las entradas KEV agregadas durante la ventana de 30 días. El total disponible y el límite se registran en el dataset. `sitemap.xml` contiene rutas estáticas y páginas generadas; `robots.txt` apunta al sitemap. `astro.config.mjs` configura `output: static`, `site: https://ravenstorm23.github.io` y `base: /santiago-security-lab`.
+El sitio estático contiene el portafolio profesional, proyectos publicados, rutas editoriales y el panel CVE. El perfil, experiencia, educación, certificaciones, cursos y tecnologías del propietario se guardan en módulos tipados; CuidApp y Signa se guardan como proyectos con fuentes y secuencia editorial. Blog e investigación no tienen entradas publicadas. El dashboard CVE está separado del contenido editorial, incluye filtros locales y genera una página por CVE seleccionado: hasta 500 publicaciones NVD más las entradas KEV agregadas durante la ventana de 30 días. El total disponible y el límite se registran en el dataset. `sitemap.xml` contiene rutas estáticas y páginas generadas; `robots.txt` apunta al sitemap. `astro.config.mjs` configura `output: static`, `site: https://ravenstorm23.github.io` y `base: /santiago-security-lab`.
 
 ## Flujo de contenido
 
@@ -130,9 +130,9 @@ Las referencias externas, publicaciones técnicas y proyectos encontrados en fue
 - Certificaciones oficiales, cursos e insignias son entidades diferentes, con esquemas y presentación propios.
 - Research & Technical Notes guarda metadatos y enlaces a publicaciones originales, no copias completas de publicaciones externas.
 - Las páginas CVE siguen siendo una colección de datos distinta del perfil profesional y conservan sus fuentes y fecha de actualización.
-- Las colecciones y módulos de datos empiezan vacíos. Las consultas públicas usan filtros centralizados que solo devuelven registros validados en `published`; el historial debe demostrar secuencialmente verificación, aprobación y revisión de publicación.
+- Los registros candidatos quedan excluidos de las consultas públicas. Las consultas públicas usan filtros centralizados que solo devuelven registros validados en `published`; el historial debe demostrar secuencialmente verificación, aprobación y revisión de publicación.
 - La secuencia editorial es una validación de integridad del repositorio y del build, no un mecanismo de autenticación para colaboradores con permisos sobre el código fuente.
-- GitHub Actions valida, audita dependencias, construye y verifica las nueve rutas principales, sitemap y robots. El workflow de actualización CVE tiene permiso `contents: write` solo en su job de actualización y activa un build de Pages validado cuando cambia el dataset; sus disparadores programados y manuales solo estarán activos cuando el archivo también exista en la rama por defecto. El workflow de Pages despliega el artefacto estático desde `develop` con `pages: write` e `id-token: write` únicamente en el job de despliegue.
+- GitHub Actions valida, audita dependencias, construye y verifica las diez rutas principales, sitemap y robots. El workflow de actualización CVE tiene permiso `contents: write` solo en su job de actualización y activa un build de Pages validado cuando cambia el dataset; sus disparadores programados y manuales solo estarán activos cuando el archivo también exista en la rama por defecto. El workflow de Pages despliega el artefacto estático desde `develop` con `pages: write` e `id-token: write` únicamente en el job de despliegue.
 - El índice pequeño del panel usa el color de acento `#78e0aa` sobre `#111a18`; su contraste WCAG calculado es superior a 4.5:1. Es un texto estático no interactivo, por lo que no define estados hover o focus propios.
 
 ## Criterio de aceptación de esta actualización

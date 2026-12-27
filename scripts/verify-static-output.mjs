@@ -18,6 +18,7 @@ const expectedRoutes = [
   "projects/index.html",
   "contact/index.html",
   "blog/index.html",
+  "research/index.html",
   "cve-intelligence/index.html",
 ];
 
@@ -45,14 +46,23 @@ assert.match(sitemap, /https:\/\/ravenstorm23\.github\.io\/santiago-security-lab
 assert.match(robots, /Sitemap: https:\/\/ravenstorm23\.github\.io\/santiago-security-lab\/sitemap\.xml/u, "robots.txt debe apuntar al sitemap correcto");
 
 const html = await readFile(htmlPath, "utf8");
+const contactHtml = await readFile(path.join(distPath, "contact", "index.html"), "utf8");
+const projectsHtml = await readFile(path.join(distPath, "projects", "index.html"), "utf8");
 assert.match(html, /<html lang="es">/u, "El HTML debe declarar su idioma");
 assert.match(html, /SANTIAGO/u, "La página inicial debe estar en la salida estática");
 assert.match(html, /\/santiago-security-lab\//u, "Los recursos deben respetar la ruta base de GitHub Pages");
-for (const label of ["Perfil profesional", "Experiencia", "Arsenal de seguridad", "Credenciales", "Proyectos", "Contacto", "Blog", "CVE Intel"]) {
+for (const label of ["Perfil profesional", "Experiencia", "Tecnologías", "Certificaciones", "Proyectos", "Contacto", "Publicaciones", "Investigación", "Vulnerabilidades"]) {
   assert.ok(html.includes(label), `La navegación debe incluir la sección ${label}`);
 }
 
 const outputFiles = await readdir(distPath, { recursive: true });
 assert.ok(outputFiles.some((file) => file.endsWith(".css")), "La hoja de estilos debe quedar en dist");
+assert.match(html, /SANTIAGO[\s\S]*TABORDA VALENCIA/u, "La portada debe mostrar el nombre profesional completo");
+assert.match(html, /Antimalware &amp; Runtime Protection/u, "La portada debe mostrar el titular profesional");
+assert.match(contactHtml, /addammyers@gmail\.com/u, "La página de contacto debe incluir el correo aprobado");
+assert.doesNotMatch(html, /Santiago Security Lab/u, "La marca genérica anterior no debe aparecer en portada");
+assert.match(projectsHtml, /CuidApp/u, "El proyecto CuidApp debe aparecer en la sección pública de proyectos");
+assert.match(projectsHtml, /Signa/u, "El proyecto Signa debe aparecer en la sección pública de proyectos");
+assert.doesNotMatch(projectsHtml, /Cibest|Bancolombia|\+57\s?\d/u, "Los proyectos públicos deben excluir datos internos y teléfonos");
 
-console.log(`Nueve rutas estáticas, sitemap.xml y robots.txt verificados bajo ${distPath}`);
+console.log(`Diez rutas estáticas, sitemap.xml y robots.txt verificados bajo ${distPath}`);

@@ -39,6 +39,7 @@ export const profileSchema = editorialFieldsSchema.extend({
   contactEmail: z.email().optional(),
   linkedInUrl: httpsUrl.optional(),
   githubUrl: httpsUrl.optional(),
+  googleSkillsUrl: httpsUrl.optional(),
 }).strict();
 
 export const workExperienceSchema = editorialFieldsSchema.extend({
@@ -63,6 +64,7 @@ export const educationSchema = editorialFieldsSchema.extend({
   endDate: datePrecision.optional(),
   status: z.enum(["in_progress", "completed"]),
   currentSemester: nonEmptyText.optional(),
+  expectedCompletionYear: z.string().regex(/^\d{4}$/u).optional(),
 }).strict().superRefine((record, context) => {
   if (record.endDate && hasReversedDateRange(record.startDate, record.endDate)) {
     context.addIssue({ code: "custom", path: ["endDate"], message: "La fecha final no puede preceder a la inicial." });

@@ -1,8 +1,8 @@
-# SANTIAGO SECURITY LAB
+# SANTIAGO TABORDA VALENCIA
 
-> Personal cybersecurity portfolio, security research, technical projects and CVE intelligence platform.
+> Professional cybersecurity portfolio, technical projects and vulnerability intelligence.
 
-This repository contains Santiago Taborda Valencia's professional cybersecurity portfolio foundation, technical publication framework, and public vulnerability intelligence dashboard.
+This repository contains Santiago Taborda Valencia's public professional portfolio, project records, technical publication framework, and vulnerability intelligence dashboard.
 
 ## Technology
 
@@ -14,13 +14,15 @@ This repository contains Santiago Taborda Valencia's professional cybersecurity 
 
 ## Development status
 
-**Phase 5 complete; Phase 6 security review complete; Phase 7 deployed.** Astro provides static routes for the portfolio, technical blog, and CVE Intelligence. The vulnerability dataset is generated from NVD API 2.0, CISA KEV, and FIRST EPSS, schema-validated before it replaces the last valid file, and rendered statically. It selects up to 500 newest NVD publications from a 30-day window plus KEV entries newly added in that window. The dashboard supports local filters and CVE detail pages. Blog content remains editorial and only `published` entries appear. Professional data, blog entries, research notes, and projects remain empty. GitHub Pages serves the site from `develop`: <https://ravenstorm23.github.io/santiago-security-lab/>.
+**Phase 7 deployed; professional portfolio content integrated on `develop`.** The public portfolio presents the owner's approved profile, experience, education, certifications, courses, technologies, and the CuidApp and Signa projects. Records preserve provenance and editorial history; project, blog, and research collections publish only entries with `published` status. No research notes are currently published because original source links still need review. Astro generates the site statically. The vulnerability dataset is collected from NVD API 2.0, CISA KEV, and FIRST EPSS, validated before replacing the last valid file, and rendered with local filters and CVE detail pages. GitHub Pages serves `develop` at <https://ravenstorm23.github.io/santiago-security-lab/>.
 
 ## Current capabilities
 
-- Professional portfolio routes and approved contact links
+- Spanish-language professional portfolio routes and owner-approved public contact links
 - Markdown-based technical blog
-- Structured project and credential sections awaiting owner-approved records
+- Separate official certification, course, and badge records
+- Published CuidApp and Signa project entries with public source references
+- Research & Technical Notes route; notes remain unpublished until source review is complete
 - Build-time CVE data collection from public sources
 
 ## Architecture
@@ -51,7 +53,7 @@ npm run preview
 
 The static output targets `https://ravenstorm23.github.io/santiago-security-lab/` using the `/santiago-security-lab` base path. GitHub Actions validates changes on `main` and `develop`; the Pages workflow builds and deploys `develop`. The CVE refresh workflow is present on `develop`; its schedule and manual trigger become available after that workflow is present on the default branch.
 
-Project, article, research, and professional data collections are empty at this stage. The public routes are present, but do not imply that any candidate data has been approved. Blog search and category filters run locally in the browser and use only published articles generated into the static page. CVE intelligence is separate from editorial content; automated source updates never create blog articles. CVSS, CISA KEV and EPSS remain distinct fields with source dates. Public queries return only schema-validated records at `published`; certifications, courses, and badges remain separate data entities. Editorial history and build checks validate the required review sequence. This records workflow integrity in Git and at build time; it does not authenticate contributors with source access.
+Public professional and project records include provenance, consultation date, verification status, and editorial history. The project collection currently publishes CuidApp and Signa. The blog and research collections have no published entries. Public queries return only schema-validated records at `published`; certifications, courses, and badges remain separate data entities. Blog filters run locally in the browser. CVE intelligence is separate from editorial content; automated source updates never create blog articles. CVSS, CISA KEV and EPSS remain distinct fields with source dates. Editorial history and build checks validate the required review sequence. This records workflow integrity in Git and at build time; it does not authenticate contributors with source access.
 
 ## License
 

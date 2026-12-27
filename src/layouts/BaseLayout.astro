@@ -10,12 +10,12 @@ interface Props {
 }
 
 const {
-  title = "Santiago Security Lab",
-  description = "Fundación técnica de un portafolio personal de ciberseguridad.",
+  title = "Portafolio profesional",
+  description = "Perfil profesional de Santiago Taborda Valencia, analista de ciberseguridad.",
   kind = "website",
   publishedAt,
 } = Astro.props;
-const pageTitle = `${title} | Santiago Security Lab`;
+const pageTitle = `${title} | Santiago Taborda Valencia`;
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const basePath = base.replace(/\/$/u, "");
@@ -37,7 +37,7 @@ const canonicalUrl = Astro.site
     <meta name="theme-color" content="#0b1110" />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content={kind} />
-    <meta property="og:site_name" content="Santiago Security Lab" />
+    <meta property="og:site_name" content="Santiago Taborda Valencia" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -52,8 +52,8 @@ const canonicalUrl = Astro.site
       <SiteHeader />
       <slot />
       <footer class="site-footer">
-        <span>Santiago Security Lab</span>
-        <span>Portafolio profesional · contenido sujeto a revisión</span>
+        <span>Santiago Taborda Valencia</span>
+        <span>Analista de ciberseguridad · Medellín, Colombia</span>
       </footer>
     </div>
   </body>

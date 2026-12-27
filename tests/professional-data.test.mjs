@@ -362,10 +362,24 @@ test("public filter excludes candidate records", () => {
   );
 });
 
-test("all owner professional data modules remain empty", () => {
-  for (const records of [profileRecords, workExperience, education, certifications, courses, badges, technologies, professionalSkills]) {
-    assert.deepEqual(records, []);
+test("published portfolio data is populated, provenance-backed, and keeps credential types distinct", () => {
+  for (const records of [profileRecords, workExperience, education, certifications, courses, technologies]) {
+    assert.ok(records.length > 0);
+    for (const record of records) {
+      assert.equal(record.editorialStatus, "published");
+      assert.ok(record.provenance.length > 0);
+      assert.ok(record.provenance.every((item) => item.sourceLabel && item.consultedAt && item.verificationStatus && item.verificationEvidenceRef));
+      assert.deepEqual(record.editorialHistory.map((event) => event.to), ["verified", "approved", "published"]);
+    }
   }
+  assert.deepEqual(badges, []);
+  assert.deepEqual(professionalSkills, []);
+  assert.ok(certifications.some(({ name, issuedAt }) => name.includes("AZ-900") && issuedAt === "2026-09-26"));
+  assert.ok(courses.some(({ name, completedAt }) => name.includes("Azure") && completedAt === "2025-09"));
+  assert.ok(courses.some(({ name }) => name === "Cloud Security Fundamentals"));
+  assert.ok(!certifications.some(({ name }) => name === "Cloud Security Fundamentals"));
+  assert.ok(!JSON.stringify([profileRecords, workExperience, education, certifications, courses]).includes("Cibest"));
+  assert.ok(!JSON.stringify([profileRecords, workExperience, education, certifications, courses]).match(/\+57\s?\d|\b\d{8,12}\b/u));
 });
 
 test("rejects null values in required professional fields", () => {

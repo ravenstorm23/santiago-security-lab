@@ -7,6 +7,22 @@ const isoDateSchema = z
   .string()
   .refine((value) => z.iso.date().safeParse(value).success, "Debe ser una fecha ISO 8601 válida (YYYY-MM-DD).")
   .transform((value) => new Date(`${value}T00:00:00.000Z`));
+const projectDateSchema = z
+  .string()
+  .regex(/^\d{4}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?$/u)
+  .refine((value) => value.length === 7 || z.iso.date().safeParse(value).success, "Debe ser una fecha ISO válida con precisión de mes o día.");
+
+function lastDayOfMonth(value: string): number {
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
+
+function hasReversedProjectRange(startDate: string, endDate: string): boolean {
+  const earliestStart = startDate.length === 7 ? `${startDate}-01` : startDate;
+  const latestEnd = endDate.length === 7 ? `${endDate}-${lastDayOfMonth(endDate)}` : endDate;
+  return latestEnd < earliestStart;
+}
 
 export { sourceReferenceSchema } from "./editorial";
 
@@ -35,10 +51,10 @@ export const projectSchema = editorialFieldsSchema.extend({
       }).strict(),
     )
     .optional(),
-  startDate: isoDateSchema.optional(),
-  endDate: isoDateSchema.optional(),
+  startDate: projectDateSchema.optional(),
+  endDate: projectDateSchema.optional(),
 }).strict().superRefine((record, context) => {
-  if (record.startDate && record.endDate && record.endDate < record.startDate) {
+  if (record.startDate && record.endDate && hasReversedProjectRange(record.startDate, record.endDate)) {
     context.addIssue({ code: "custom", path: ["endDate"], message: "La fecha final no puede preceder a la inicial." });
   }
 });
