@@ -8,7 +8,7 @@ import config from "../astro.config.mjs";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const distPath = path.join(projectRoot, "..", "dist");
 const htmlPath = path.join(distPath, "index.html");
-const expectedBase = "/santiago-security-lab";
+const expectedBase = "/santiago-taborda-valencia";
 const expectedRoutes = [
   "index.html",
   "about/index.html",
@@ -31,7 +31,7 @@ for (const route of expectedRoutes) {
   const routeHtml = await readFile(routePath, "utf8");
   assert.match(routeHtml, /<html lang="es">/u, `${route} debe declarar el idioma del documento`);
   assert.match(routeHtml, /<main id="contenido"/u, `${route} debe ofrecer un contenido principal navegable`);
-  assert.match(routeHtml, /<link rel="canonical" href="https:\/\/ravenstorm23\.github\.io\/santiago-security-lab\//u, `${route} debe publicar una URL canónica bajo la ruta base`);
+  assert.match(routeHtml, /<link rel="canonical" href="https:\/\/ravenstorm23\.github\.io\/santiago-taborda-valencia\//u, `${route} debe publicar una URL canónica bajo la ruta base`);
 }
 
 const sitemapPath = path.join(distPath, "sitemap.xml");
@@ -41,16 +41,16 @@ await access(robotsPath);
 const sitemap = await readFile(sitemapPath, "utf8");
 const robots = await readFile(robotsPath, "utf8");
 assert.match(sitemap, /<urlset/u, "sitemap.xml debe ser XML de sitemap");
-assert.match(sitemap, /https:\/\/ravenstorm23\.github\.io\/santiago-security-lab\/blog\//u, "El sitemap debe incluir la ruta base del blog");
-assert.match(sitemap, /https:\/\/ravenstorm23\.github\.io\/santiago-security-lab\/cve-intelligence\//u, "El sitemap debe incluir CVE Intelligence");
-assert.match(robots, /Sitemap: https:\/\/ravenstorm23\.github\.io\/santiago-security-lab\/sitemap\.xml/u, "robots.txt debe apuntar al sitemap correcto");
+assert.match(sitemap, /https:\/\/ravenstorm23\.github\.io\/santiago-taborda-valencia\/blog\//u, "El sitemap debe incluir la ruta base del blog");
+assert.match(sitemap, /https:\/\/ravenstorm23\.github\.io\/santiago-taborda-valencia\/cve-intelligence\//u, "El sitemap debe incluir CVE Intelligence");
+assert.match(robots, /Sitemap: https:\/\/ravenstorm23\.github\.io\/santiago-taborda-valencia\/sitemap\.xml/u, "robots.txt debe apuntar al sitemap correcto");
 
 const html = await readFile(htmlPath, "utf8");
 const contactHtml = await readFile(path.join(distPath, "contact", "index.html"), "utf8");
 const projectsHtml = await readFile(path.join(distPath, "projects", "index.html"), "utf8");
 assert.match(html, /<html lang="es">/u, "El HTML debe declarar su idioma");
 assert.match(html, /SANTIAGO/u, "La página inicial debe estar en la salida estática");
-assert.match(html, /\/santiago-security-lab\//u, "Los recursos deben respetar la ruta base de GitHub Pages");
+assert.match(html, /\/santiago-taborda-valencia\//u, "Los recursos deben respetar la ruta base de GitHub Pages");
 for (const label of ["Perfil profesional", "Experiencia", "Tecnologías", "Certificaciones", "Proyectos", "Contacto", "Publicaciones", "Investigación", "Vulnerabilidades"]) {
   assert.ok(html.includes(label), `La navegación debe incluir la sección ${label}`);
 }
@@ -59,6 +59,7 @@ const outputFiles = await readdir(distPath, { recursive: true });
 assert.ok(outputFiles.some((file) => file.endsWith(".css")), "La hoja de estilos debe quedar en dist");
 assert.match(html, /SANTIAGO[\s\S]*TABORDA VALENCIA/u, "La portada debe mostrar el nombre profesional completo");
 assert.match(html, /Antimalware &amp; Runtime Protection/u, "La portada debe mostrar el titular profesional");
+assert.match(html, /<title>Santiago Taborda Valencia \| Cybersecurity Professional<\/title>/u, "La portada debe usar el título SEO solicitado");
 assert.match(contactHtml, /addammyers@gmail\.com/u, "La página de contacto debe incluir el correo aprobado");
 assert.doesNotMatch(html, /Santiago Security Lab/u, "La marca genérica anterior no debe aparecer en portada");
 assert.match(projectsHtml, /Signa/u, "El proyecto Signa debe aparecer en la sección pública de proyectos");

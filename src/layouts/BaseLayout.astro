@@ -15,7 +15,9 @@ const {
   kind = "website",
   publishedAt,
 } = Astro.props;
-const pageTitle = `${title} | Santiago Taborda Valencia`;
+const pageTitle = title === "Inicio"
+  ? "Santiago Taborda Valencia | Cybersecurity Professional"
+  : `${title} | Santiago Taborda Valencia`;
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const basePath = base.replace(/\/$/u, "");
@@ -53,7 +55,8 @@ const canonicalUrl = Astro.site
       <slot />
       <footer class="site-footer">
         <span>Santiago Taborda Valencia</span>
-        <span>Analista de ciberseguridad · Medellín, Colombia</span>
+        <span>Cybersecurity Professional</span>
+        <span>Medellín, Colombia</span>
       </footer>
     </div>
   </body>
