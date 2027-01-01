@@ -375,6 +375,8 @@ test("published portfolio data is populated, provenance-backed, and keeps creden
   assert.deepEqual(badges, []);
   assert.deepEqual(professionalSkills, []);
   assert.ok(certifications.some(({ name, issuedAt }) => name.includes("AZ-900") && issuedAt === "2026-09-26"));
+  assert.ok(certifications.some(({ name, issuer, issuedAt }) => name === "Fortinet Certified Associate in Cybersecurity (FCA)" && issuer === "Fortinet" && issuedAt === "2026-02-22"));
+  assert.ok(certifications.some(({ name, issuer, issuedAt }) => name === "Fortinet Certified Fundamentals in Cybersecurity (FCF)" && issuer === "Fortinet" && issuedAt === "2026-01-19"));
   assert.ok(courses.some(({ name, completedAt }) => name.includes("Azure") && completedAt === "2025-09"));
   assert.ok(courses.some(({ name }) => name === "Cloud Security Fundamentals"));
   assert.ok(!certifications.some(({ name }) => name === "Cloud Security Fundamentals"));
