@@ -61,8 +61,9 @@ assert.match(html, /SANTIAGO[\s\S]*TABORDA VALENCIA/u, "La portada debe mostrar 
 assert.match(html, /Antimalware &amp; Runtime Protection/u, "La portada debe mostrar el titular profesional");
 assert.match(contactHtml, /addammyers@gmail\.com/u, "La página de contacto debe incluir el correo aprobado");
 assert.doesNotMatch(html, /Santiago Security Lab/u, "La marca genérica anterior no debe aparecer en portada");
-assert.match(projectsHtml, /CuidApp/u, "El proyecto CuidApp debe aparecer en la sección pública de proyectos");
 assert.match(projectsHtml, /Signa/u, "El proyecto Signa debe aparecer en la sección pública de proyectos");
+assert.doesNotMatch(projectsHtml, /CuidApp/u, "CuidApp debe quedar fuera de los proyectos públicos");
 assert.doesNotMatch(projectsHtml, /Cibest|Bancolombia|\+57\s?\d/u, "Los proyectos públicos deben excluir datos internos y teléfonos");
+assert.match(await readFile(path.join(distPath, "certifications", "index.html"), "utf8"), /https:\/\/www\.skills\.google\/public_profiles\/74d9f309-957d-4671-ab6d-a40ec4ecb7fc/u, "Certificaciones debe enlazar al perfil público de Google Skills");
 
 console.log(`Diez rutas estáticas, sitemap.xml y robots.txt verificados bajo ${distPath}`);

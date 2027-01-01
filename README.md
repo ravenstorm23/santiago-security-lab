@@ -14,14 +14,15 @@ This repository contains Santiago Taborda Valencia's public professional portfol
 
 ## Development status
 
-**Phase 7 deployed; professional portfolio content integrated on `develop`.** The public portfolio presents the owner's approved profile, experience, education, certifications, courses, technologies, and the CuidApp and Signa projects. Records preserve provenance and editorial history; project, blog, and research collections publish only entries with `published` status. No research notes are currently published because original source links still need review. Astro generates the site statically. The vulnerability dataset is collected from NVD API 2.0, CISA KEV, and FIRST EPSS, validated before replacing the last valid file, and rendered with local filters and CVE detail pages. GitHub Pages serves `develop` at <https://ravenstorm23.github.io/santiago-security-lab/>.
+**Phase 7 deployed; professional portfolio content integrated on `develop`.** The public portfolio presents the owner's approved profile, experience, education, certifications, courses, technologies, and the Signa project. Badges link to the owner's public Google Skills profile. Records preserve provenance and editorial history; project, blog, and research collections publish only entries with `published` status. No research notes are currently published because original source links still need review. Astro generates the site statically. The vulnerability dataset is collected from NVD API 2.0, CISA KEV, and FIRST EPSS, validated before replacing the last valid file, and rendered with local filters and CVE detail pages. GitHub Pages serves `develop` at <https://ravenstorm23.github.io/santiago-security-lab/>.
 
 ## Current capabilities
 
 - Spanish-language professional portfolio routes and owner-approved public contact links
 - Markdown-based technical blog
 - Separate official certification, course, and badge records
-- Published CuidApp and Signa project entries with public source references
+- Published Signa project entry with public source references
+- Google Skills profile link for public badges
 - Research & Technical Notes route; notes remain unpublished until source review is complete
 - Build-time CVE data collection from public sources
 
@@ -53,7 +54,7 @@ npm run preview
 
 The static output targets `https://ravenstorm23.github.io/santiago-security-lab/` using the `/santiago-security-lab` base path. GitHub Actions validates changes on `main` and `develop`; the Pages workflow builds and deploys `develop`. The CVE refresh workflow is present on `develop`; its schedule and manual trigger become available after that workflow is present on the default branch.
 
-Public professional and project records include provenance, consultation date, verification status, and editorial history. The project collection currently publishes CuidApp and Signa. The blog and research collections have no published entries. Public queries return only schema-validated records at `published`; certifications, courses, and badges remain separate data entities. Blog filters run locally in the browser. CVE intelligence is separate from editorial content; automated source updates never create blog articles. CVSS, CISA KEV and EPSS remain distinct fields with source dates. Editorial history and build checks validate the required review sequence. This records workflow integrity in Git and at build time; it does not authenticate contributors with source access.
+Public professional and project records include provenance, consultation date, verification status, and editorial history. The project collection currently publishes Signa. The blog and research collections have no published entries. Public queries return only schema-validated records at `published`; certifications, courses, and badges remain separate data entities. Public badges are available through the Google Skills profile link. Blog filters run locally in the browser. CVE intelligence is separate from editorial content; automated source updates never create blog articles. CVSS, CISA KEV and EPSS remain distinct fields with source dates. Editorial history and build checks validate the required review sequence. This records workflow integrity in Git and at build time; it does not authenticate contributors with source access.
 
 ## License
 
