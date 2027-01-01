@@ -11,16 +11,16 @@ const tools = getPublishedRecords("src/data/technologies.ts", technologySchema, 
 const skills = getPublishedRecords("src/data/professional-skills.ts", professionalSkillSchema, professionalSkills);
 ---
 
-<BaseLayout title="Arsenal de seguridad" description="Tecnologías y competencias profesionales publicadas tras revisión.">
+<BaseLayout title="Tecnologías" description="Tecnologías y competencias profesionales de Santiago Taborda Valencia.">
   <main id="contenido" class="content-section">
-    <PageIntro eyebrow="CAPACIDADES" title="Arsenal de seguridad" description="Tecnologías y competencias documentadas sin inferir experiencia, nivel de dominio ni relación con roles concretos." />
+    <PageIntro eyebrow="PRÁCTICA TÉCNICA" title="Tecnologías y competencias" description="Herramientas y áreas profesionales documentadas con contexto, sin atribuir niveles de dominio." />
     <section class="subsection" aria-labelledby="technologies-title">
       <h2 id="technologies-title">Tecnologías</h2>
-      {tools.length ? <div class="tag-list">{tools.map((tool) => <span>{tool.name}</span>)}</div> : <EmptyState title="Tecnologías pendientes de publicación" description="El inventario aparecerá cuando cada registro tenga procedencia y aprobación editorial." />}
+      {tools.length ? <ul class="plain-index">{tools.map((tool) => <li>{tool.name}</li>)}</ul> : <EmptyState title="Tecnologías pendientes de publicación" description="El inventario aparecerá cuando cada registro tenga procedencia y aprobación editorial." />}
     </section>
     <section class="subsection" aria-labelledby="skills-title">
       <h2 id="skills-title">Competencias profesionales</h2>
-      {skills.length ? <div class="tag-list">{skills.map((skill) => <span>{skill.name}</span>)}</div> : <EmptyState title="Competencias pendientes de publicación" description="No se publican habilidades hasta verificar su contexto y aprobar su presentación." />}
+      {skills.length ? <ul class="plain-index">{skills.map((skill) => <li>{skill.name}</li>)}</ul> : <EmptyState title="Competencias pendientes de publicación" description="No se publican habilidades hasta verificar su contexto y aprobar su presentación." />}
     </section>
   </main>
 </BaseLayout>

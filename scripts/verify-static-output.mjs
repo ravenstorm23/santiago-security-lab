@@ -49,16 +49,17 @@ const html = await readFile(htmlPath, "utf8");
 const contactHtml = await readFile(path.join(distPath, "contact", "index.html"), "utf8");
 const projectsHtml = await readFile(path.join(distPath, "projects", "index.html"), "utf8");
 assert.match(html, /<html lang="es">/u, "El HTML debe declarar su idioma");
-assert.match(html, /SANTIAGO/u, "La página inicial debe estar en la salida estática");
+assert.match(html, /Santiago/u, "La página inicial debe estar en la salida estática");
 assert.match(html, /\/santiago-taborda-valencia\//u, "Los recursos deben respetar la ruta base de GitHub Pages");
-for (const label of ["Perfil profesional", "Experiencia", "Tecnologías", "Certificaciones", "Proyectos", "Contacto", "Publicaciones", "Investigación", "Vulnerabilidades"]) {
+for (const label of ["Inicio", "Trayectoria", "Trabajo", "Contacto"]) {
   assert.ok(html.includes(label), `La navegación debe incluir la sección ${label}`);
 }
 
 const outputFiles = await readdir(distPath, { recursive: true });
 assert.ok(outputFiles.some((file) => file.endsWith(".css")), "La hoja de estilos debe quedar en dist");
-assert.match(html, /SANTIAGO[\s\S]*TABORDA VALENCIA/u, "La portada debe mostrar el nombre profesional completo");
-assert.match(html, /Antimalware &amp; Runtime Protection/u, "La portada debe mostrar el titular profesional");
+assert.match(html, /Santiago[\s\S]*Taborda Valencia/u, "La portada debe mostrar el nombre profesional completo");
+assert.match(html, /Antimalware, Endpoint Security and Runtime Protection/u, "La portada debe mostrar el enfoque profesional");
+assert.doesNotMatch(html, /ENFOQUE PROFESIONAL|01 \/ 04|signal-grid/u, "La portada no debe mostrar el panel decorativo anterior");
 assert.match(html, /<title>Santiago Taborda Valencia \| Cybersecurity Professional<\/title>/u, "La portada debe usar el título SEO solicitado");
 assert.match(contactHtml, /addammyers@gmail\.com/u, "La página de contacto debe incluir el correo aprobado");
 assert.doesNotMatch(html, /Santiago Security Lab/u, "La marca genérica anterior no debe aparecer en portada");

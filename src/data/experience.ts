@@ -8,7 +8,7 @@ export const workExperience = validateRecords("src/data/experience.ts", workExpe
       makeOwnerSource("cv-netdata-2026", "CV FlowCV proporcionado por el propietario, 18 de noviembre de 2026", ["employer", "title", "location", "startDate", "responsibilities"]),
       makeOwnerSource("owner-netdata-brief", "Instrucciones de experiencia y responsabilidades del propietario, 27 de diciembre de 2026", ["employer", "title", "location", "startDate", "responsibilities", "technologyRefs"]),
     ]),
-    employer: "Netdata Cybersecurity",
+    employer: "Netdata Colombia SAS",
     title: "Analista Junior de Ciberseguridad | Antimalware",
     location: "Medellín, Colombia",
     startDate: "2026-04",

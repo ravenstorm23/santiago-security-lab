@@ -349,7 +349,7 @@ test("published blog entries generate static detail pages while candidates stay 
     const detail = await readFile(path.join(outDir, "blog", publishedId, "index.html"), "utf8");
     assert.match(detail, new RegExp(`Published blog fixture ${fixtureId}`, "u"));
     assert.match(detail, new RegExp(`https://ravenstorm23\\.github\\.io/santiago-taborda-valencia/blog/${publishedId}/`, "u"), "The detail page must include its canonical URL under the configured base path.");
-    assert.match(detail, /href="\/santiago-taborda-valencia\/blog\/" aria-current="page">Publicaciones</u, "The active blog navigation link must match the route under the configured base path.");
+    assert.match(detail, /href="\/santiago-taborda-valencia\/projects\/">Trabajo<\/a/u, "The simplified primary navigation must link to selected work from an article page.");
     await assert.rejects(access(path.join(outDir, "blog", candidateId, "index.html")), { code: "ENOENT" });
     const sitemap = await readFile(path.join(outDir, "sitemap.xml"), "utf8");
     assert.match(sitemap, new RegExp(`https://ravenstorm23\\.github\\.io/santiago-taborda-valencia/blog/${publishedId}/`, "u"));

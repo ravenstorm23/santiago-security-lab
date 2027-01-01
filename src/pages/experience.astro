@@ -9,9 +9,12 @@ import { getPublishedRecords } from "../utils/published";
 const records = getPublishedRecords("src/data/experience.ts", workExperienceSchema, workExperience);
 ---
 
-<BaseLayout title="Experiencia" description="Experiencia profesional publicada tras verificación y revisión editorial.">
+<BaseLayout title="Trayectoria" description="Experiencia profesional en antimalware, protección de endpoints y operaciones de seguridad.">
   <main id="contenido" class="content-section">
-    <PageIntro eyebrow="TRAYECTORIA" title="Experiencia profesional" description="Roles y responsabilidades confirmados, presentados con contexto y fechas verificables." />
-    {records.length ? <div class="record-grid">{records.map((item) => <article class="record-card"><p class="eyebrow">{item.employer}</p><h2>{item.title}</h2>{item.location && <p>{item.location}</p>}<p class="record-meta">{item.startDate}{item.endDate ? ` — ${item.endDate}` : " — Actualidad"}</p><ul>{item.responsibilities.map((responsibility) => <li>{responsibility}</li>)}</ul>{item.technologyRefs.length > 0 && <div class="tag-list">{item.technologyRefs.map((technology) => <span>{technology}</span>)}</div>}</article>)}</div> : <EmptyState title="Experiencia pendiente de publicación" description="No hay registros aprobados para mostrar. La información aparecerá aquí después de validar sus fuentes y completar la revisión." />}
+    <PageIntro eyebrow="TRAYECTORIA" title="Experiencia profesional" description="Responsabilidades en operaciones de seguridad y soporte de sistemas, presentadas en orden cronológico." />
+    {records.length ? <div class="career-list">{records.map((item, index) => <article class="career-entry">
+      <div class="career-date"><span>{String(index + 1).padStart(2, "0")}</span><time>{item.startDate} — {item.endDate ?? "Actualidad"}</time></div>
+      <div class="career-copy"><p class="career-employer">{item.employer}{item.location ? ` · ${item.location}` : ""}</p><h2>{item.title}</h2><ul>{item.responsibilities.map((responsibility) => <li>{responsibility}</li>)}</ul>{item.technologyRefs.length > 0 && <p class="career-tools">{item.technologyRefs.join(" · ")}</p>}</div>
+    </article>)}</div> : <EmptyState title="Experiencia pendiente de publicación" description="No hay registros aprobados para mostrar." />}
   </main>
 </BaseLayout>

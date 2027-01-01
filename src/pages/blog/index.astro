@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageIntro from "../../components/PageIntro.astro";
-import EmptyState from "../../components/EmptyState.astro";
 import { getPublishedArticles } from "../../utils/editorial";
 
 const articles = await getPublishedArticles();
@@ -21,9 +20,9 @@ const categories = [...new Set(articles.map(({ data }) => data.category))];
 const formatDate = (value: Date) => value.toLocaleDateString("es-CO", { dateStyle: "long", timeZone: "UTC" });
 ---
 
-<BaseLayout title="Security Intelligence" description="Artículos técnicos de ciberseguridad con fuentes, afirmaciones trazables y revisión editorial.">
+<BaseLayout title="Notas técnicas" description="Publicaciones técnicas y referencias de ciberseguridad de Santiago Taborda Valencia.">
   <main id="contenido" class="content-section">
-    <PageIntro eyebrow="BLOG TÉCNICO" title="Security Intelligence" description="Análisis y notas técnicas con referencias verificables. Las fuentes y las afirmaciones se mantienen separadas para distinguir hechos, interpretación y contexto." />
+    <PageIntro eyebrow="PUBLICACIONES" title="Notas técnicas" description="Escritura técnica con fuentes verificables, atribución clara y revisión editorial." />
     {articles.length > 0 ? <>
       <form class="blog-filters" data-blog-filters hidden role="search" aria-label="Buscar artículos">
         <label class="field-label" for="article-search">Buscar por título, resumen o etiqueta
@@ -47,7 +46,7 @@ const formatDate = (value: Date) => value.toLocaleDateString("es-CO", { dateStyl
         </article>)}
       </div>
       <p class="filter-status" data-no-results hidden>No hay artículos que coincidan con esos filtros.</p>
-    </> : <EmptyState title="El blog está preparando sus primeras publicaciones" description="Los artículos aparecerán cuando sus fuentes, afirmaciones y referencias hayan sido revisadas y aprobadas para publicación." />}
+    </> : <section class="research-topics" aria-labelledby="technical-work-title"><h2 id="technical-work-title">Contenido técnico</h2><p>No hay artículos aprobados para publicar todavía. Mientras se revisan las fuentes de las notas, puedes consultar los datos de vulnerabilidades y las líneas de lectura documentadas.</p><div class="work-index"><a href={`${base}cve-intelligence/`}>Inteligencia de vulnerabilidades <span aria-hidden="true">↗</span></a><a href={`${base}research/`}>Research &amp; Technical Notes <span aria-hidden="true">↗</span></a></div></section>}
   </main>
 </BaseLayout>
 
